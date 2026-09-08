@@ -16,7 +16,7 @@ export default function AdminDownloadsPage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    fetch("/api/downloads", { cache: "no-store" }).then((response) => response.json()).then((result: { data: DownloadItem[] }) => setItems(result.data)).finally(() => setIsLoading(false));
+    fetch("/api/downloads", { cache: "no-store" }).then((response) => response.json()).then((result: { data: DownloadItem[] }) => setItems(result.data ?? [])).catch(() => setItems([])).finally(() => setIsLoading(false));
   }, []);
 
   const openAdd = () => { setEditItem(null); setForm(emptyForm); setSelectedFile(null); setShowModal(true); };

@@ -1,4 +1,4 @@
-# Gumu Khola Hydropower
+# Gumukhola Bhayakure Hydropower Limited
 
 A modern, professional website for a hydropower company built with Next.js (App Router), TypeScript, and Tailwind CSS.
 

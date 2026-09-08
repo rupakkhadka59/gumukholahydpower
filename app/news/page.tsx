@@ -4,7 +4,7 @@ import NewsList from "@/components/news/NewsList";
 
 export const metadata: Metadata = {
   title: "News & Updates",
-  description: "Latest news, press releases, and updates from Gumu Khola Hydropower.",
+  description: "Latest news, press releases, and updates from Gumukhola Bhayakure Hydropower Limited.",
 };
 
 export default function NewsPage() {

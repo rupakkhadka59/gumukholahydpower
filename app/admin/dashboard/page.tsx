@@ -38,7 +38,8 @@ export default function AdminDashboardPage() {
 
     fetch("/api/activity", { cache: "no-store" })
       .then((response) => response.json())
-      .then((result: { data: ActivityItem[] }) => setRecentActivity(result.data));
+      .then((result: { data: ActivityItem[] }) => setRecentActivity(result.data ?? []))
+      .catch(() => setRecentActivity([]));
   }, []);
 
   const statCards = [

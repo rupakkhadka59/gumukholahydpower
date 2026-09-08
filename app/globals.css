@@ -1,27 +1,38 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-primary: #0B3D5C; /* Deep Blue */
-  --color-primary-light: #1A8FA3; /* Using Teal for primary hover */
-  --color-secondary: #1A8FA3; /* Teal */
-  --color-secondary-light: #3EB489; /* Green for secondary hover */
-  --color-accent: #3EB489; /* Green */
-  
-  --color-background: #F7FAFB; /* Off-white */
-  --color-foreground: #1E2A33; /* Dark Slate */
-  
-  --color-card: #E4EAEE; /* Light Gray */
-  --color-card-foreground: #1E2A33; /* Dark Slate */
-  --color-border: #E4EAEE; /* Light Gray */
-  --color-muted: #8295a3; /* Lighter Slate */
-  --color-muted-foreground: #475a68; /* Mid Slate */
+  /* ── Primary palette: deep teal — water + trust ── */
+  --color-primary:        #134E5E;
+  --color-primary-light:  #1A6B7C;
 
-  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  /* ── Accent: confident sage green — CTAs & icons only ── */
+  --color-secondary:       #4CAF50;
+  --color-secondary-light: #7FA88A;
+  --color-accent:          #7FA88A;
+
+  /* ── Backgrounds ── */
+  --color-background:     #FAFAF7;   /* warm off-white — editorial, not template */
+  --color-hero-dark:      #0C3D5C;   /* deep water blue — hero overlay / navbar / footer */
+  --color-foreground:     #1E2A33;
+
+  /* ── Cards / surfaces ── */
+  --color-card:           #F0F0EC;
+  --color-card-foreground:#1E2A33;
+  --color-border:         #DDE0DC;
+  --color-muted:          #8295a3;
+  --color-muted-foreground:#475a68;
+
+  /* ── Typography ── */
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans:    var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 @custom-variant dark (&:is(.dark *));
 
-
+/* ─── Base ─────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   background-color: var(--color-background);
@@ -29,7 +40,33 @@ body {
   font-family: var(--font-sans);
 }
 
-/* Base utility for smooth scroll */
-html {
-  scroll-behavior: smooth;
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+/* ─── Ken Burns hero animation ───────────────────────────── */
+@keyframes kenBurns {
+  0%   { transform: scale(1.0); }
+  100% { transform: scale(1.08); }
+}
+
+.hero-bg-kenburns {
+  animation: kenBurns 20s ease-in-out infinite alternate;
+}
+
+/* ─── Topographic SVG texture overlay (stats section) ────── */
+.topo-texture {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cg fill='none' stroke='white' stroke-width='0.6' opacity='0.07'%3E%3Ccircle cx='300' cy='300' r='40'/%3E%3Ccircle cx='300' cy='300' r='80'/%3E%3Ccircle cx='300' cy='300' r='120'/%3E%3Ccircle cx='300' cy='300' r='160'/%3E%3Ccircle cx='300' cy='300' r='200'/%3E%3Ccircle cx='300' cy='300' r='240'/%3E%3Ccircle cx='300' cy='300' r='280'/%3E%3Ccircle cx='300' cy='300' r='50' cx='100' cy='100'/%3E%3Cellipse cx='300' cy='300' rx='200' ry='80'/%3E%3Cellipse cx='300' cy='300' rx='260' ry='120'/%3E%3Cellipse cx='300' cy='300' rx='320' ry='160'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 400px 400px;
+  background-position: center;
+}
+
+/* ─── FAQ accordion smooth transitions ───────────────────── */
+@keyframes faqExpand {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.faq-answer-enter {
+  animation: faqExpand 0.22s ease-out forwards;
 }

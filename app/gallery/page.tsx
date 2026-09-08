@@ -4,7 +4,7 @@ import GalleryGrid from "@/components/gallery/GalleryGrid";
 
 export const metadata: Metadata = {
   title: "Gallery",
-  description: "Explore project and landscape highlights from Gumu Khola Hydropower.",
+  description: "Explore project and landscape highlights from Gumukhola Bhayakure Hydropower Limited.",
 };
 
 export default function GalleryPage() {

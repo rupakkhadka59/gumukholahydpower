@@ -5,7 +5,7 @@ import { team } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Board of Directors",
-  description: "Meet the leadership guiding Gumu Khola Hydropower.",
+  description: "Meet the leadership guiding Gumukhola Bhayakure Hydropower Limited.",
 };
 
 export default function BoardOfDirectorsPage() {

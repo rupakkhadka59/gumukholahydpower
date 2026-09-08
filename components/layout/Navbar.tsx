@@ -12,13 +12,26 @@ export default function Navbar() {
   const [isAboutMenuOpen, setIsAboutMenuOpen] = useState(false);
   const pathname = usePathname();
 
+  const isHome = pathname === "/";
+
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 40);
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // On home page: transparent on top → dark navy glass on scroll
+  // On other pages: dark navy glass always (no pure-white nav)
+  const navBg = isHome
+    ? isScrolled
+      ? "bg-[#0C3D5C]/95 backdrop-blur-md shadow-md"
+      : "bg-transparent"
+    : "bg-[#0C3D5C]/95 backdrop-blur-md shadow-sm";
+
+  const textColor = "text-white/80 hover:text-white";
+  const activeTextColor = "text-white";
 
   const navLinks = [
     { name: "Home", href: "/" },
@@ -26,63 +39,88 @@ export default function Navbar() {
       name: "About Us",
       href: "/about",
       children: [
-        { name: "Board of Directors", href: "/about/board-of-directors" },
-        { name: "Vision & Mission", href: "/about/vision-mission" },
-        { name: "Office Staffs", href: "/about/office-staffs" },
+        { name: "Board of Directors",    href: "/about/board-of-directors" },
+        { name: "Vision & Mission",       href: "/about/vision-mission" },
+        { name: "Office Staffs",          href: "/about/office-staffs" },
         { name: "Organization Structure", href: "/about/organization-structure" },
       ],
     },
-    { name: "Our Project", href: "/projects" },
-    { name: "Reports", href: "/reports" },
+    { name: "Our Project",   href: "/projects" },
+    { name: "Reports",       href: "/reports" },
     { name: "Notice & News", href: "/news" },
-    { name: "Gallery", href: "/gallery" },
-    { name: "Contact Us", href: "/contact" },
+    { name: "Gallery",       href: "/gallery" },
+    { name: "Contact Us",    href: "/contact" },
   ];
 
   return (
     <nav
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-white/95 backdrop-blur-md shadow-sm"
-          : "bg-white/85 backdrop-blur-md"
-      }`}
+      className={`fixed top-0 w-full z-50 transition-all duration-300 ${navBg}`}
     >
+      {/* Thin teal top accent line */}
+      <div
+        className="absolute top-0 inset-x-0 h-0.5"
+        style={{
+          background:
+            "linear-gradient(90deg, transparent, #134E5E 30%, #4CAF50 60%, transparent)",
+        }}
+      />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-20 items-center">
+
+          {/* Logo */}
           <div className="flex-shrink-0 flex items-center">
-            <Link href="/" className="flex items-center gap-2 group">
+            <Link href="/" className="flex items-center gap-2.5 group">
               <Image
                 src="/logo.webp"
-                alt="Gumu Khola logo"
+                alt="Gumukhola Bhayakure Hydropower Limited logo"
                 width={48}
                 height={48}
-                className="h-12 w-12 rounded-full bg-white object-contain p-1 transition-transform group-hover:scale-105"
+                className="h-11 w-11 rounded-full object-contain p-1 transition-transform group-hover:scale-105"
+                style={{ background: "rgba(255,255,255,0.10)" }}
               />
-              <span className="font-bold text-xl tracking-tight transition-colors text-primary">
-                Gumu Khola
+              <span className="font-display font-bold text-sm sm:text-base lg:text-lg tracking-tight text-white leading-tight">
+                Gumukhola Bhayakure Hydropower Limited
               </span>
             </Link>
           </div>
-          
-          <div className="hidden lg:flex sm:items-center sm:space-x-8">
-            {navLinks.map((link) => (
+
+          {/* Desktop links */}
+          <div className="hidden lg:flex sm:items-center sm:space-x-7">
+            {navLinks.map((link) =>
               link.children ? (
                 <div key={link.name} className="relative group">
                   <Link
                     href={link.href}
-                    className={`flex items-center gap-1 text-sm font-medium transition-colors hover:text-secondary-light ${
-                      pathname.startsWith("/about") ? "text-primary" : "text-primary/80"
+                    className={`flex items-center gap-1 text-sm font-medium transition-colors ${
+                      pathname.startsWith("/about") ? activeTextColor : textColor
                     }`}
                   >
                     {link.name}
-                    <ChevronDown className="h-4 w-4 transition-transform group-hover:rotate-180" />
+                    <ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180" />
                   </Link>
-                  <div className="invisible absolute left-0 top-full z-50 w-56 translate-y-2 rounded-md border border-primary/10 bg-white/95 p-2 opacity-0 shadow-lg backdrop-blur-md transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+
+                  {/* Active underline */}
+                  {pathname.startsWith("/about") && (
+                    <div
+                      className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full"
+                      style={{ background: "#4CAF50" }}
+                    />
+                  )}
+
+                  {/* Dropdown */}
+                  <div
+                    className="invisible absolute left-0 top-full z-50 w-56 translate-y-3 rounded-xl p-1.5 opacity-0 shadow-xl backdrop-blur-xl transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100"
+                    style={{
+                      background: "rgba(11,30,35,0.97)",
+                      border: "1px solid rgba(255,255,255,0.10)",
+                    }}
+                  >
                     {link.children.map((child) => (
                       <Link
                         key={child.href}
                         href={child.href}
-                        className="block rounded px-3 py-2 text-sm text-primary/80 transition-colors hover:bg-secondary-light/10 hover:text-secondary-light"
+                        className="block rounded-lg px-3 py-2 text-sm text-white/70 transition-colors hover:bg-white/5 hover:text-white"
                       >
                         {child.name}
                       </Link>
@@ -90,27 +128,33 @@ export default function Navbar() {
                   </div>
                 </div>
               ) : (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className={`text-sm font-medium transition-colors hover:text-secondary-light ${
-                    pathname === link.href ? "text-primary" : "text-primary/80"
-                  }`}
-                >
-                  {link.name}
-                </Link>
+                <div key={link.name} className="relative">
+                  <Link
+                    href={link.href}
+                    className={`text-sm font-medium transition-colors ${
+                      pathname === link.href ? activeTextColor : textColor
+                    }`}
+                  >
+                    {link.name}
+                  </Link>
+                  {/* Teal active underline */}
+                  {pathname === link.href && (
+                    <div
+                      className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full"
+                      style={{ background: "#4CAF50" }}
+                    />
+                  )}
+                </div>
               )
-            ))}
+            )}
           </div>
 
+          {/* Mobile hamburger */}
           <div className="flex items-center lg:hidden">
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className={`p-2 rounded-md ${
-                isScrolled
-                  ? "text-primary dark:text-white"
-                  : "text-primary dark:text-white lg:text-white"
-              } hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors`}
+              className="p-2 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition-colors"
+              aria-label="Toggle navigation menu"
             >
               {isMobileMenuOpen ? (
                 <X className="h-6 w-6" />
@@ -122,20 +166,27 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile menu */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden bg-white dark:bg-slate-950 shadow-lg border-t border-slate-100 dark:border-slate-800 absolute w-full">
-          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+        <div
+          className="lg:hidden absolute w-full shadow-2xl border-t"
+          style={{
+            background: "rgba(11,30,35,0.98)",
+            borderColor: "rgba(255,255,255,0.08)",
+          }}
+        >
+          <div className="px-3 pt-2 pb-4 space-y-0.5">
             {navLinks.map((link) => (
               <div key={link.name}>
                 <div className="flex items-center">
                   <Link
                     href={link.href}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className={`flex-1 rounded-md px-3 py-2 text-base font-medium ${
-                      pathname === link.href || (link.children && pathname.startsWith("/about"))
-                        ? "text-secondary bg-slate-50 dark:bg-slate-900"
-                        : "text-slate-600 dark:text-slate-300 hover:text-secondary-light dark:hover:text-secondary-light hover:bg-secondary-light/10 dark:hover:bg-secondary-light/10"
+                    className={`flex-1 rounded-lg px-3 py-2.5 text-base font-medium transition-colors ${
+                      pathname === link.href ||
+                      (link.children && pathname.startsWith("/about"))
+                        ? "text-white bg-white/8"
+                        : "text-white/70 hover:text-white hover:bg-white/5"
                     }`}
                   >
                     {link.name}
@@ -145,20 +196,27 @@ export default function Navbar() {
                       type="button"
                       aria-label="Toggle About Us submenu"
                       onClick={() => setIsAboutMenuOpen(!isAboutMenuOpen)}
-                      className="rounded-md p-2 text-primary hover:bg-secondary-light/10 hover:text-secondary-light"
+                      className="rounded-lg p-2 text-white/60 hover:bg-white/5 hover:text-white transition-colors"
                     >
-                      <ChevronDown className={`h-5 w-5 transition-transform ${isAboutMenuOpen ? "rotate-180" : ""}`} />
+                      <ChevronDown
+                        className={`h-5 w-5 transition-transform ${
+                          isAboutMenuOpen ? "rotate-180" : ""
+                        }`}
+                      />
                     </button>
                   )}
                 </div>
                 {link.children && isAboutMenuOpen && (
-                  <div className="ml-4 border-l border-secondary/20 pl-3">
+                  <div
+                    className="ml-4 mt-0.5 border-l pl-3 space-y-0.5"
+                    style={{ borderColor: "rgba(76,175,80,0.30)" }}
+                  >
                     {link.children.map((child) => (
                       <Link
                         key={child.href}
                         href={child.href}
                         onClick={() => setIsMobileMenuOpen(false)}
-                        className="block rounded-md px-3 py-2 text-sm text-slate-600 transition-colors hover:bg-secondary-light/10 hover:text-secondary-light"
+                        className="block rounded-lg px-3 py-2 text-sm text-white/60 transition-colors hover:bg-white/5 hover:text-white"
                       >
                         {child.name}
                       </Link>

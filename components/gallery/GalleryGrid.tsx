@@ -12,7 +12,7 @@ export default function GalleryGrid({ limit }: { limit?: number }) {
   const [loading, setLoading] = useState(true);
   const touchStartX = useRef<number | null>(null);
   const visibleAlbums = typeof limit === "number" && limit > 0 ? albums.slice(0, limit) : albums;
-  useEffect(() => { fetch("/api/gallery", { cache: "no-store" }).then((r) => r.json()).then((r: { data: GalleryAlbum[] }) => setAlbums(r.data)).finally(() => setLoading(false)); }, []);
+  useEffect(() => { fetch("/api/gallery", { cache: "no-store" }).then((r) => r.json()).then((r: { data: GalleryAlbum[] }) => setAlbums(r.data ?? [])).finally(() => setLoading(false)); }, []);
   const move = (offset: number) => { if (activeAlbum) setPhotoIndex((index) => (index + offset + activeAlbum.photos.length) % activeAlbum.photos.length); };
   useEffect(() => { if (!activeAlbum) return; const key = (event: KeyboardEvent) => { if (event.key === "Escape") setActiveAlbum(null); if (event.key === "ArrowLeft") setPhotoIndex((index) => (index - 1 + activeAlbum.photos.length) % activeAlbum.photos.length); if (event.key === "ArrowRight") setPhotoIndex((index) => (index + 1) % activeAlbum.photos.length); }; window.addEventListener("keydown", key); return () => window.removeEventListener("keydown", key); }, [activeAlbum]);
   const open = (album: GalleryAlbum) => { setActiveAlbum(album); setPhotoIndex(0); };

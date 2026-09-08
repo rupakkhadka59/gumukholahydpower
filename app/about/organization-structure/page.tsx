@@ -4,7 +4,7 @@ import InfoPage from "@/components/ui/InfoPage";
 
 export const metadata: Metadata = {
   title: "Organization Structure",
-  description: "Explore the organizational structure of Gumu Khola Hydropower.",
+  description: "Explore the organizational structure of Gumukhola Bhayakure Hydropower Limited.",
 };
 
 const levels = [

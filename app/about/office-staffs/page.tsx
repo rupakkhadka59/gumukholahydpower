@@ -4,7 +4,7 @@ import { team } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Office Staffs",
-  description: "Meet the people supporting Gumu Khola Hydropower every day.",
+  description: "Meet the people supporting Gumukhola Bhayakure Hydropower Limited every day.",
 };
 
 const departments = [

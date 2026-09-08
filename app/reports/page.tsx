@@ -4,7 +4,7 @@ import ReportsList from "@/components/reports/ReportsList";
 
 export const metadata: Metadata = {
   title: "Reports",
-  description: "Read reports and publications from Gumu Khola Hydropower.",
+  description: "Read reports and publications from Gumukhola Bhayakure Hydropower Limited.",
 };
 
 export default function ReportsPage() {

@@ -103,7 +103,7 @@ export const news: NewsItem[] = [
     id: 'n2',
     title: 'Sustainability Award 2026',
     date: '2026-06-20',
-    excerpt: 'Gumu Khola Hydropower recognized for excellence in environmental stewardship and community engagement.',
+    excerpt: 'Gumukhola Bhayakure Hydropower Limited recognized for excellence in environmental stewardship and community engagement.',
     content: 'Full article content would go here...'
   }
 ];
@@ -146,7 +146,7 @@ export const downloads: DownloadItem[] = [
   {
     id: 'd4',
     title: 'Community Development Initiatives Summary',
-    description: 'A look back at local infrastructure, education, and healthcare projects funded by Gumu Khola Hydropower.',
+    description: 'A look back at local infrastructure, education, and healthcare projects funded by Gumukhola Bhayakure Hydropower Limited.',
     fileSize: '5.5 MB',
     type: 'PDF',
     date: '2026-03-10'

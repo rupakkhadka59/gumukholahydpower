@@ -4,7 +4,7 @@ import { MapPin, Phone, Mail, Clock } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: "Get in touch with Gumu Khola Hydropower.",
+  description: "Get in touch with Gumukhola Bhayakure Hydropower Limited.",
 };
 
 export default function ContactPage() {

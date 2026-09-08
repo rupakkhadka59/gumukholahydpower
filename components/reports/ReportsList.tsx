@@ -10,8 +10,8 @@ export default function ReportsList() {
   useEffect(() => {
     fetch("/api/downloads", { cache: "no-store" })
       .then((response) => response.json())
-      .then((result: { data: DownloadItem[] }) => setReports(result.data))
-      .catch(() => undefined);
+      .then((result: { data: DownloadItem[] }) => setReports(result.data ?? []))
+      .catch(() => setReports([]));
   }, []);
 
   return (

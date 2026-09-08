@@ -30,7 +30,7 @@ export default function AdminProjectsPage() {
   useEffect(() => {
     fetch("/api/projects", { cache: "no-store" })
       .then((response) => response.json())
-      .then((result: { data: Project[] }) => setItems(result.data))
+      .then((result: { data: Project[] }) => setItems(result.data ?? []))
       .catch(() => setItems(initialProjects))
       .finally(() => setIsLoading(false));
   }, []);

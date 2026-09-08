@@ -4,7 +4,7 @@ import InfoPage from "@/components/ui/InfoPage";
 
 export const metadata: Metadata = {
   title: "Vision & Mission",
-  description: "Discover the vision and mission guiding Gumu Khola Hydropower.",
+  description: "Discover the vision and mission guiding Gumukhola Bhayakure Hydropower Limited.",
 };
 
 export default function VisionMissionPage() {

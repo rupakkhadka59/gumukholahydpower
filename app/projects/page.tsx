@@ -13,8 +13,8 @@ export default function ProjectsPage() {
   useEffect(() => {
     fetch("/api/projects", { cache: "no-store" })
       .then((response) => response.json())
-      .then((result: { data: Project[] }) => setProjects(result.data))
-      .catch(() => undefined)
+      .then((result: { data: Project[] }) => setProjects(result.data ?? []))
+      .catch(() => setProjects([]))
       .finally(() => setIsLoading(false));
   }, []);
   

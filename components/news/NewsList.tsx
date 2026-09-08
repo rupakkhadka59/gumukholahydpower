@@ -11,8 +11,8 @@ export default function NewsList() {
   useEffect(() => {
     fetch("/api/news", { cache: "no-store" })
       .then((response) => response.json())
-      .then((result: { data: NewsItem[] }) => setItems(result.data))
-      .catch(() => undefined);
+      .then((result: { data: NewsItem[] }) => setItems(result.data ?? []))
+      .catch(() => setItems([]));
   }, []);
 
   return (

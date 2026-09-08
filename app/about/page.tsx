@@ -5,14 +5,14 @@ import { team } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: "Learn about the history, mission, and team behind Gumu Khola Hydropower.",
+  description: "Learn about the history, mission, and team behind Gumukhola Bhayakure Hydropower Limited.",
 };
 
 export default function AboutPage() {
   return (
     <div>
       <Hero 
-        title="About Gumu Khola Hydropower"
+        title="About Gumukhola Bhayakure Hydropower Limited"
         subtitle="Driven by innovation, dedicated to sustainability."
         imageSrc="https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&q=80"
       />
@@ -22,7 +22,7 @@ export default function AboutPage() {
           <div>
             <h2 className="text-3xl font-bold text-primary mb-6">Our Mission</h2>
             <p className="text-muted-foreground mb-4 leading-relaxed">
-              At Gumu Khola Hydropower, our mission is to accelerate the transition to clean energy by developing, constructing, and operating world-class run-of-river hydroelectric facilities.
+              At Gumukhola Bhayakure Hydropower Limited, our mission is to accelerate the transition to clean energy by developing, constructing, and operating world-class run-of-river hydroelectric facilities.
             </p>
             <p className="text-muted-foreground leading-relaxed">
               We strive to balance energy generation with environmental conservation, ensuring that our projects benefit both local communities and the broader ecosystem.

@@ -21,7 +21,7 @@ export default function CareersPage() {
   return (
     <div>
       <Hero 
-        title="Careers at Gumu Khola"
+        title="Careers at Gumukhola Bhayakure Hydropower Limited"
         subtitle="Shape the future of clean energy with us."
         imageSrc="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80"
       />
@@ -32,7 +32,7 @@ export default function CareersPage() {
           <div>
             <h2 className="text-3xl font-bold text-primary dark:text-white mb-6">Why Join Us?</h2>
             <p className="text-muted-foreground mb-6 leading-relaxed">
-              We are a team of dedicated professionals who believe that our work directly impacts the well-being of our planet and future generations. At Gumu Khola Hydropower, you will be part of a culture that values innovation, safety, and environmental stewardship.
+              We are a team of dedicated professionals who believe that our work directly impacts the well-being of our planet and future generations. At Gumukhola Bhayakure Hydropower Limited, you will be part of a culture that values innovation, safety, and environmental stewardship.
             </p>
             <h3 className="text-xl font-bold text-primary dark:text-white mb-4">Benefits & Perks</h3>
             <ul className="space-y-3">

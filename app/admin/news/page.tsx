@@ -20,7 +20,8 @@ export default function AdminNewsPage() {
   useEffect(() => {
     fetch("/api/news", { cache: "no-store" })
       .then((response) => response.json())
-      .then((result: { data: NewsItem[] }) => setItems(result.data))
+      .then((result: { data: NewsItem[] }) => setItems(result.data ?? []))
+      .catch(() => setItems([]))
       .finally(() => setIsLoading(false));
   }, []);
 
