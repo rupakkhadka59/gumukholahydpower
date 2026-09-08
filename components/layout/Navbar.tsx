@@ -80,7 +80,8 @@ export default function Navbar() {
                 style={{ background: "rgba(255,255,255,0.10)" }}
               />
               <span className="font-display font-bold text-sm sm:text-base lg:text-lg tracking-tight text-white leading-tight">
-                Gumukhola Bhayakure Hydropower Limited
+                <span className="block sm:inline">Gumukhola Bhayakure</span>{" "}
+                <span className="block sm:inline">Hydropower Limited</span>
               </span>
             </Link>
           </div>
