@@ -5,6 +5,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
+import NavDropdown from "@/components/layout/NavDropdown";
+import NoticeBar from "@/components/layout/NoticeBar";
+import { notices } from "@/lib/data";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -37,11 +40,11 @@ export default function Navbar() {
     { name: "Home", href: "/" },
     {
       name: "About Us",
-      href: "/about",
       children: [
-        { name: "Board of Directors",    href: "/about/board-of-directors" },
+        { name: "Company Overview",       href: "/about" },
+        { name: "Board of Directors",     href: "/about/board-of-directors" },
         { name: "Vision & Mission",       href: "/about/vision-mission" },
-        { name: "Office Staffs",          href: "/about/office-staffs" },
+        { name: "Office Staff",           href: "/about/office-staffs" },
         { name: "Organization Structure", href: "/about/organization-structure" },
       ],
     },
@@ -56,6 +59,9 @@ export default function Navbar() {
     <nav
       className={`fixed top-0 w-full z-50 transition-all duration-300 ${navBg}`}
     >
+      {/* Notice ticker (hides when the page is scrolled) */}
+      <NoticeBar notices={notices} collapsed={isScrolled} />
+
       {/* Thin teal top accent line */}
       <div
         className="absolute top-0 inset-x-0 h-0.5"
@@ -90,43 +96,20 @@ export default function Navbar() {
           <div className="hidden lg:flex sm:items-center sm:space-x-7">
             {navLinks.map((link) =>
               link.children ? (
-                <div key={link.name} className="relative group">
-                  <Link
-                    href={link.href}
-                    className={`flex items-center gap-1 text-sm font-medium transition-colors ${
-                      pathname.startsWith("/about") ? activeTextColor : textColor
-                    }`}
-                  >
-                    {link.name}
-                    <ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180" />
-                  </Link>
-
-                  {/* Active underline */}
+                <div key={link.name} className="relative">
+                  <NavDropdown
+                    label={link.name}
+                    items={link.children.map((child) => ({
+                      label: child.name,
+                      href: child.href,
+                    }))}
+                  />
                   {pathname.startsWith("/about") && (
                     <div
                       className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full"
                       style={{ background: "#4CAF50" }}
                     />
                   )}
-
-                  {/* Dropdown */}
-                  <div
-                    className="invisible absolute left-0 top-full z-50 w-56 translate-y-3 rounded-xl p-1.5 opacity-0 shadow-xl backdrop-blur-xl transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100"
-                    style={{
-                      background: "rgba(11,30,35,0.97)",
-                      border: "1px solid rgba(255,255,255,0.10)",
-                    }}
-                  >
-                    {link.children.map((child) => (
-                      <Link
-                        key={child.href}
-                        href={child.href}
-                        className="block rounded-lg px-3 py-2 text-sm text-white/70 transition-colors hover:bg-white/5 hover:text-white"
-                      >
-                        {child.name}
-                      </Link>
-                    ))}
-                  </div>
                 </div>
               ) : (
                 <div key={link.name} className="relative">
@@ -179,34 +162,41 @@ export default function Navbar() {
           <div className="px-3 pt-2 pb-4 space-y-0.5">
             {navLinks.map((link) => (
               <div key={link.name}>
-                <div className="flex items-center">
-                  <Link
-                    href={link.href}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className={`flex-1 rounded-lg px-3 py-2.5 text-base font-medium transition-colors ${
-                      pathname === link.href ||
-                      (link.children && pathname.startsWith("/about"))
-                        ? "text-white bg-white/8"
-                        : "text-white/70 hover:text-white hover:bg-white/5"
-                    }`}
-                  >
-                    {link.name}
-                  </Link>
-                  {link.children && (
+                {link.children ? (
+                  <>
                     <button
                       type="button"
+                      aria-haspopup="true"
+                      aria-expanded={isAboutMenuOpen}
                       aria-label="Toggle About Us submenu"
-                      onClick={() => setIsAboutMenuOpen(!isAboutMenuOpen)}
-                      className="rounded-lg p-2 text-white/60 hover:bg-white/5 hover:text-white transition-colors"
+                      onClick={() => setIsAboutMenuOpen((open) => !open)}
+                      className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-base font-medium transition-colors ${
+                        pathname.startsWith("/about")
+                          ? "text-white bg-white/8"
+                          : "text-white/70 hover:text-white hover:bg-white/5"
+                      }`}
                     >
+                      <span>{link.name}</span>
                       <ChevronDown
                         className={`h-5 w-5 transition-transform ${
                           isAboutMenuOpen ? "rotate-180" : ""
                         }`}
                       />
                     </button>
-                  )}
-                </div>
+                  </>
+                ) : (
+                  <Link
+                    href={link.href ?? "#"}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className={`block rounded-lg px-3 py-2.5 text-base font-medium transition-colors ${
+                      pathname === link.href
+                        ? "text-white bg-white/8"
+                        : "text-white/70 hover:text-white hover:bg-white/5"
+                    }`}
+                  >
+                    {link.name}
+                  </Link>
+                )}
                 {link.children && isAboutMenuOpen && (
                   <div
                     className="ml-4 mt-0.5 border-l pl-3 space-y-0.5"
@@ -216,7 +206,10 @@ export default function Navbar() {
                       <Link
                         key={child.href}
                         href={child.href}
-                        onClick={() => setIsMobileMenuOpen(false)}
+                        onClick={() => {
+                          setIsMobileMenuOpen(false);
+                          setIsAboutMenuOpen(false);
+                        }}
                         className="block rounded-lg px-3 py-2 text-sm text-white/60 transition-colors hover:bg-white/5 hover:text-white"
                       >
                         {child.name}

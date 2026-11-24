@@ -1,9 +1,9 @@
 import { Metadata } from "next";
 import InfoPage from "@/components/ui/InfoPage";
-import { team } from "@/lib/data";
+import { officeStaff } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Office Staffs",
+  title: "Office Staff",
   description: "Meet the people supporting Gumukhola Bhayakure Hydropower Limited every day.",
 };
 
@@ -13,10 +13,10 @@ const departments = [
   { name: "Environment & Community", detail: "Working with local partners to protect people and nature." },
 ];
 
-export default function OfficeStaffsPage() {
+export default function OfficeStaffPage() {
   return (
     <InfoPage
-      title="Office Staffs"
+      title="Office Staff"
       subtitle="A collaborative team turning plans into dependable clean energy."
       imageSrc="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&q=80"
     >
@@ -28,14 +28,17 @@ export default function OfficeStaffsPage() {
           </div>
         ))}
       </div>
-      <div className="grid gap-6 md:grid-cols-2">
-        {team.map((member) => (
-          <div key={member.id} className="border-l-4 border-secondary pl-5">
-            <h2 className="text-lg font-bold text-primary">{member.name}</h2>
-            <p className="text-sm text-secondary">{member.role}</p>
-          </div>
-        ))}
-      </div>
+
+      {officeStaff.length > 0 ? (
+        <div className="grid gap-6 md:grid-cols-2">
+          {officeStaff.map((member) => (
+            <div key={member.id} className="border-l-4 border-secondary pl-5">
+              <h3 className="text-lg font-bold text-primary">{member.name}</h3>
+              <p className="text-sm text-secondary">{member.role}</p>
+            </div>
+          ))}
+        </div>
+      ) : null}
     </InfoPage>
   );
 }

@@ -1,67 +1,145 @@
 @import "tailwindcss";
 
+/* ═══════════════════════════════════════════════════════════
+   Gumukhola Bhayakure Hydropower — Design Tokens
+   ═══════════════════════════════════════════════════════════ */
 @theme inline {
-  /* ── Primary palette: deep teal — water + trust ── */
-  --color-primary:        #134E5E;
-  --color-primary-light:  #1A6B7C;
+  /* ── Primary: deep teal (water + trust) ── */
+  --color-primary:            #134E5E;
+  --color-primary-light:      #1A6B7C;
+  --color-primary-dark:       #0E3B47;
+  --color-primary-foreground: #FFFFFF;
 
-  /* ── Accent: confident sage green — CTAs & icons only ── */
-  --color-secondary:       #4CAF50;
-  --color-secondary-light: #7FA88A;
-  --color-accent:          #7FA88A;
+  /* ── Secondary: forest green (CTAs, icons, labels) ──
+     Darker than before so text and buttons are readable */
+  --color-secondary:            #2E7D32;
+  --color-secondary-light:      #4CAF50;
+  --color-secondary-foreground: #FFFFFF;
+
+  /* ── Accent: soft sage (decorative only) ── */
+  --color-accent:            #7FA88A;
+  --color-accent-foreground: #1E2A33;
 
   /* ── Backgrounds ── */
-  --color-background:     #FAFAF7;   /* warm off-white — editorial, not template */
-  --color-hero-dark:      #0C3D5C;   /* deep water blue — hero overlay / navbar / footer */
-  --color-foreground:     #1E2A33;
+  --color-background: #FAFAF7;   /* warm off-white */
+  --color-foreground: #1E2A33;
+  --color-hero-dark:  #0C3D5C;   /* hero overlay / navbar / footer */
 
-  /* ── Cards / surfaces ── */
-  --color-card:           #F0F0EC;
-  --color-card-foreground:#1E2A33;
-  --color-border:         #DDE0DC;
-  --color-muted:          #8295a3;
-  --color-muted-foreground:#475a68;
+  /* ── Surfaces ── */
+  --color-card:             #FFFFFF;
+  --color-card-foreground:  #1E2A33;
+  --color-muted:            #F0F0EC;   /* soft section background */
+  --color-muted-foreground: #475A68;   /* body / secondary text */
+  --color-border:           #DDE0DC;
+  --color-input:            #DDE0DC;
+  --color-ring:             #1A6B7C;   /* focus outline */
+
+  /* ── Status (notices, forms) ── */
+  --color-success:     #2E7D32;
+  --color-warning:     #B26A00;
+  --color-destructive: #C62828;
 
   /* ── Typography ── */
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans:    var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* ── Shadows ── */
+  --shadow-soft: 0 1px 2px rgb(16 24 40 / 0.04), 0 4px 12px rgb(16 24 40 / 0.06);
+  --shadow-lift: 0 4px 8px rgb(16 24 40 / 0.06), 0 16px 32px rgb(16 24 40 / 0.10);
 }
 
 @custom-variant dark (&:is(.dark *));
 
-/* ─── Base ─────────────────────────────────────────────────── */
-html {
-  scroll-behavior: smooth;
+/* ═══════════════════════════════════════════════════════════
+   Base styles
+   ═══════════════════════════════════════════════════════════ */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;           /* anchor links don't hide under navbar */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-wrap: balance;                 /* nicer line breaks in headings */
+  }
+
+  p {
+    text-wrap: pretty;                  /* avoids single words on last line */
+  }
+
+  ::selection {
+    background-color: var(--color-secondary);
+    color: #FFFFFF;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
 }
 
-body {
-  background-color: var(--color-background);
-  color: var(--color-foreground);
-  font-family: var(--font-sans);
+/* ═══════════════════════════════════════════════════════════
+   Reusable utilities
+   ═══════════════════════════════════════════════════════════ */
+
+/* Page container: className="container-page" */
+@utility container-page {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 768px) {
+    padding-inline: 2rem;
+  }
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display);
+/* Small label above headings: className="eyebrow" */
+@utility eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
 }
 
-/* ─── Ken Burns hero animation ───────────────────────────── */
+/* ═══════════════════════════════════════════════════════════
+   Animations
+   ═══════════════════════════════════════════════════════════ */
+
+/* Ken Burns hero */
 @keyframes kenBurns {
-  0%   { transform: scale(1.0); }
+  0%   { transform: scale(1); }
   100% { transform: scale(1.08); }
 }
 
 .hero-bg-kenburns {
   animation: kenBurns 20s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
-/* ─── Topographic SVG texture overlay (stats section) ────── */
-.topo-texture {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cg fill='none' stroke='white' stroke-width='0.6' opacity='0.07'%3E%3Ccircle cx='300' cy='300' r='40'/%3E%3Ccircle cx='300' cy='300' r='80'/%3E%3Ccircle cx='300' cy='300' r='120'/%3E%3Ccircle cx='300' cy='300' r='160'/%3E%3Ccircle cx='300' cy='300' r='200'/%3E%3Ccircle cx='300' cy='300' r='240'/%3E%3Ccircle cx='300' cy='300' r='280'/%3E%3Ccircle cx='300' cy='300' r='50' cx='100' cy='100'/%3E%3Cellipse cx='300' cy='300' rx='200' ry='80'/%3E%3Cellipse cx='300' cy='300' rx='260' ry='120'/%3E%3Cellipse cx='300' cy='300' rx='320' ry='160'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 400px 400px;
-  background-position: center;
-}
-
-/* ─── FAQ accordion smooth transitions ───────────────────── */
+/* FAQ accordion */
 @keyframes faqExpand {
   from { opacity: 0; transform: translateY(-6px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -69,4 +147,47 @@ h1, h2, h3, h4, h5, h6 {
 
 .faq-answer-enter {
   animation: faqExpand 0.22s ease-out forwards;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Textures
+   ═══════════════════════════════════════════════════════════ */
+
+/* Topographic overlay (stats section) */
+.topo-texture {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cg fill='none' stroke='white' stroke-width='0.6' opacity='0.07'%3E%3Ccircle cx='300' cy='300' r='40'/%3E%3Ccircle cx='300' cy='300' r='80'/%3E%3Ccircle cx='300' cy='300' r='120'/%3E%3Ccircle cx='300' cy='300' r='160'/%3E%3Ccircle cx='300' cy='300' r='200'/%3E%3Ccircle cx='300' cy='300' r='240'/%3E%3Ccircle cx='300' cy='300' r='280'/%3E%3Ccircle cx='100' cy='100' r='50'/%3E%3Cellipse cx='300' cy='300' rx='200' ry='80'/%3E%3Cellipse cx='300' cy='300' rx='260' ry='120'/%3E%3Cellipse cx='300' cy='300' rx='320' ry='160'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 400px 400px;
+  background-position: center;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Accessibility: respect "reduce motion" setting
+   ═══════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-bg-kenburns,
+  .faq-answer-enter {
+    animation: none;
+  }
+}
+@keyframes notice-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.notice-marquee {
+  animation: notice-marquee 30s linear infinite;
+}
+
+.notice-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notice-marquee {
+    animation: none;
+  }
 }

@@ -74,21 +74,49 @@ export const projects: Project[] = [
   }
 ];
 
-export const team: TeamMember[] = [
+export const boardOfDirectors: TeamMember[] = [
   {
-    id: 't1',
-    name: 'Aarav Sharma',
-    role: 'Chief Executive Officer',
-    image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80',
-    bio: 'With over 20 years in the renewable energy sector, Aarav leads our vision for a sustainable future.'
+    id: 'b1',
+    name: 'Chatak Gurung',
+    role: 'Director',
+    image: '/images/board/chatak-gurung.webp',
+    bio: '',
   },
   {
-    id: 't2',
-    name: 'Sunita Patel',
-    role: 'Head of Engineering',
-    image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80',
-    bio: 'Sunita oversees the design and execution of all major hydropower infrastructure projects.'
-  }
+    id: 'b2',
+    name: 'Chitra Kumar Shrestha',
+    role: 'Director',
+    image: '/images/board/chitra-kumar-shrestha.webp',
+    bio: '',
+  },
+  {
+    id: 'b3',
+    name: 'Bishwa Ram Shrestha',
+    role: 'Director',
+    image: '/images/board/bishwa-ram-shrestha.webp',
+    bio: '',
+  },
+];
+export interface Notice {
+  id: string;
+  text: string;
+  href?: string;
+}
+
+export const notices: Notice[] = [
+  {
+    id: 'nt1',
+    text: 'IPO of 500,000 shares for the general public and project-affected residents. RBB Merchant Banking Limited appointed as issue and sales manager.',
+    href: '/news',
+  },
+];
+export const siteContact = {
+  phone: '+977-9812345678',  
+  email: 'info@gumukholahydro.com',
+};
+export const officeStaff: TeamMember[] = [
+  // Add real staff here, for example:
+  // { id: 's1', name: 'Full Name', role: 'Account Officer', image: '', bio: '' },
 ];
 
 export const news: NewsItem[] = [
@@ -151,4 +179,5 @@ export const downloads: DownloadItem[] = [
     type: 'PDF',
     date: '2026-03-10'
   }
+  
 ];
