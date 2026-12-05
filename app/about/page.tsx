@@ -5,16 +5,204 @@ import Hero from "@/components/ui/Hero";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Gumukhola Bhayakure Hydropower Limited operates the 950 kW Gumu Khola run-of-river hydropower project in Kalinchok Rural Municipality, Dolakha, Nepal.",
+    "Feasibility study of the 950 kW Gumu Khola Hydropower Project in Lamidanda and Sunkhani, Dolakha, developed by Gumukhola Bhayakure Hydropower Limited.",
 };
 
 const facts = [
-  { label: "Installed capacity", value: "950 kW (0.95 MW)" },
-  { label: "Project type", value: "Run-of-river" },
+  { label: "Installed capacity", value: "950 kW" },
+  { label: "Scheme", value: "Run-of-river" },
   { label: "River", value: "Gumu Khola" },
-  { label: "Location", value: "Kalinchok Rural Municipality, Dolakha" },
-  { label: "Expected annual generation", value: "About 5.6 GWh" },
-  { label: "Grid connection", value: "33 kV line to NEA Singati Substation" },
+  { label: "Gross head", value: "171 m" },
+  { label: "Net rated head", value: "167.22 m" },
+  { label: "Annual energy", value: "5.60 GWh" },
+  { label: "Design discharge", value: "0.67 m³/s" },
+  { label: "Transmission", value: "33 kV, 5 km to Singati" },
+];
+
+const specifications: { title: string; items: { label: string; value: string }[] }[] = [
+  {
+    title: "Project location",
+    items: [
+      { label: "Development region", value: "Central" },
+      { label: "Zone", value: "Janakpur" },
+      { label: "District", value: "Dolakha" },
+      { label: "Intake site", value: "Lamidanda and Sunkhani" },
+      { label: "Powerhouse site", value: "Lamidanda and Sunkhani" },
+      { label: "Latitude", value: "27°42'55\" to 27°43'35\" North" },
+      { label: "Longitude", value: "86°07'00\" to 86°08'15\" East" },
+    ],
+  },
+  {
+    title: "General",
+    items: [
+      { label: "Name of river", value: "Gumu Khola" },
+      { label: "Nearest town", value: "Singati, Dolakha" },
+      { label: "Type of scheme", value: "Run-of-river" },
+      { label: "Gross head", value: "171 m" },
+      { label: "Net rated head", value: "167.22 m" },
+      { label: "Installed capacity", value: "950 kW" },
+      { label: "Average annual energy after outage", value: "5.60 GWh" },
+    ],
+  },
+  {
+    title: "Hydrology",
+    items: [
+      { label: "Catchment area", value: "24 km²" },
+      { label: "Mean annual discharge", value: "1.036 m³/s" },
+      { label: "Design discharge (at 40% PoE)", value: "0.67 m³/s" },
+      { label: "Riparian release", value: "0.017 m³/s" },
+      { label: "Design flood discharge", value: "150 m³/s" },
+      { label: "Average annual precipitation", value: "1,876 mm" },
+    ],
+  },
+  {
+    title: "Diversion weir",
+    items: [
+      { label: "Type of weir", value: "Boulder lined free overflow" },
+      { label: "Length of weir", value: "10.68 m" },
+      { label: "Crest elevation", value: "1,178 amsl" },
+      { label: "Spillway type", value: "Free overflow" },
+      { label: "Undersluice opening (W × H)", value: "1.5 m × 1.5 m" },
+      { label: "Undersluice crest level", value: "1,176 amsl" },
+    ],
+  },
+  {
+    title: "Intake and gravel trap",
+    items: [
+      { label: "Type of intake", value: "Gated submerged orifice intake with coarse trashrack" },
+      { label: "Number of openings", value: "1" },
+      { label: "Size of intake (W × H)", value: "1.2 m × 1 m" },
+      { label: "Length of gravel trap", value: "3 m" },
+      { label: "Width of gravel trap (average)", value: "2.80 m" },
+      { label: "Overall depth", value: "1.50 m" },
+      { label: "Particle size to be trapped", value: "5 mm" },
+      { label: "Flushing channel", value: "Concrete duct, 7 m long, 0.3 m × 0.3 m" },
+    ],
+  },
+  {
+    title: "Approach canal",
+    items: [
+      { label: "Type", value: "Box type" },
+      { label: "Number of canals", value: "1" },
+      { label: "Length", value: "35 m" },
+      { label: "Size (W × H)", value: "1 m × 1 m" },
+    ],
+  },
+  {
+    title: "Desanding basin",
+    items: [
+      { label: "Type", value: "Single chamber, gravity flushing" },
+      { label: "Dimension (L × B × H)", value: "25 m × 4 m × 2.5 m" },
+      { label: "Inlet transition length", value: "10 m" },
+      { label: "Particle size to be settled", value: "0.2 mm" },
+      { label: "Trapping efficiency", value: "Greater than 90% (Vetter equation)" },
+    ],
+  },
+  {
+    title: "Headrace pipe",
+    items: [
+      { label: "Type", value: "Surface, mild steel, circular" },
+      { label: "Internal diameter", value: "0.75–0.7 m" },
+      { label: "Length", value: "1,160 m" },
+      { label: "Steel thickness", value: "6 mm" },
+      { label: "Anchor blocks", value: "19" },
+      { label: "Saddle supports", value: "135" },
+    ],
+  },
+  {
+    title: "Forebay",
+    items: [
+      { label: "Type", value: "RCC tank" },
+      { label: "Effective depth", value: "7 m" },
+      { label: "Size (W × L)", value: "3 m × 10.0 m" },
+      { label: "Up-surge level", value: "1,178.76 m" },
+      { label: "Down-surge level", value: "1,174.96 m" },
+      { label: "Normal operation level", value: "1,175.5 m" },
+    ],
+  },
+  {
+    title: "Steel penstock pipe",
+    items: [
+      { label: "Type", value: "Surface, mild steel, circular" },
+      { label: "Internal diameter", value: "0.7–0.35 m" },
+      { label: "Length", value: "843 m" },
+      { label: "Steel thickness", value: "6 mm – 8 mm" },
+      { label: "Anchor blocks", value: "13" },
+      { label: "Saddle supports", value: "90" },
+    ],
+  },
+  {
+    title: "Powerhouse",
+    items: [
+      { label: "Type", value: "Surface powerhouse, RCC structure" },
+      { label: "Size (L × W)", value: "17 m × 9 m" },
+      { label: "Height", value: "9 m" },
+      { label: "Turbine axis level", value: "1,006.85 amsl" },
+    ],
+  },
+  {
+    title: "Tailrace",
+    items: [
+      { label: "Type", value: "Boxed concrete duct" },
+      { label: "Length", value: "45 m" },
+      { label: "Size (W × D)", value: "1 m × 1 m" },
+      { label: "Tailrace water level", value: "1,005.50 amsl" },
+    ],
+  },
+  {
+    title: "Turbine",
+    items: [
+      { label: "Type", value: "Pelton" },
+      { label: "Number", value: "2" },
+      { label: "Rated output per unit", value: "475 kW" },
+      { label: "Turbine axis level", value: "1,006.85 amsl" },
+      { label: "Net head", value: "167.22 m" },
+      { label: "Discharge per unit", value: "0.335 m³/s" },
+      { label: "Efficiency", value: "90%" },
+    ],
+  },
+  {
+    title: "Governor",
+    items: [
+      { label: "Type", value: "Electronic, PI(D)" },
+      { label: "Speed-drop adjustment", value: "0 to 10%, accuracy within 0.5%" },
+    ],
+  },
+  {
+    title: "Generator",
+    items: [
+      { label: "Type", value: "3-phase brushless synchronous" },
+      { label: "Rated output per unit", value: "560 kVA" },
+      { label: "Power factor", value: "0.85" },
+      { label: "Generation voltage", value: "0.4 kV" },
+      { label: "Frequency", value: "50 Hz" },
+      { label: "Number of units", value: "2" },
+      { label: "Excitation system", value: "Automatic voltage regulator (AVR)" },
+      { label: "Efficiency", value: "96%" },
+    ],
+  },
+  {
+    title: "Transformer",
+    items: [
+      { label: "Type", value: "3-phase ONAN cooled, outdoor" },
+      { label: "Rated capacity", value: "1,200 kVA" },
+      { label: "Voltage ratio", value: "33 / 0.4 kV" },
+      { label: "Number of units", value: "1" },
+      { label: "Vector group", value: "YnD11" },
+      { label: "Frequency", value: "50 Hz" },
+      { label: "Efficiency", value: "99%" },
+    ],
+  },
+  {
+    title: "Transmission line",
+    items: [
+      { label: "Voltage level", value: "33 kV" },
+      { label: "Length", value: "5 km" },
+      { label: "Conductor type", value: "ACSR Dog" },
+      { label: "From", value: "Project switchyard" },
+      { label: "To", value: "Singati substation" },
+    ],
+  },
 ];
 
 const milestones = [
@@ -86,7 +274,7 @@ export default function AboutPage() {
 
           <aside className="lg:col-span-2">
             <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
-              <h2 className="text-lg font-bold text-primary mb-6">Project at a glance</h2>
+              <h2 className="text-lg font-bold text-primary mb-6">Key figures</h2>
               <dl className="divide-y divide-border">
                 {facts.map((fact) => (
                   <div key={fact.label} className="flex flex-col gap-1 py-3 sm:flex-row sm:justify-between sm:gap-6">
@@ -97,6 +285,50 @@ export default function AboutPage() {
               </dl>
             </div>
           </aside>
+        </section>
+
+        <section className="mb-24">
+          <h2 className="text-3xl font-bold text-primary mb-3">Project at a glance</h2>
+          <p className="mb-10 max-w-3xl text-muted-foreground leading-relaxed">
+            Salient features of the Gumu Khola Hydropower Project from the feasibility study.
+          </p>
+          <div className="grid gap-6 md:grid-cols-2">
+            {specifications.map((group) => (
+              <div key={group.title} className="rounded-2xl border border-border bg-card p-6">
+                <h3 className="text-lg font-bold text-primary mb-4">{group.title}</h3>
+                <dl className="divide-y divide-border">
+                  {group.items.map((item) => (
+                    <div key={item.label} className="flex flex-col gap-1 py-2.5 sm:flex-row sm:justify-between sm:gap-6">
+                      <dt className="text-sm text-muted-foreground">{item.label}</dt>
+                      <dd className="text-sm font-semibold text-primary sm:max-w-[55%] sm:text-right">{item.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Project background */}
+        <section className="mb-24">
+          <h2 className="text-3xl font-bold text-primary mb-6">Project background</h2>
+          <div className="max-w-3xl space-y-4 text-muted-foreground leading-relaxed">
+            <p>
+              Gumukhola Bhayakure Hydropower Limited was granted a survey licence by the Department of Electricity
+              Development (DoED) to generate 950 kW from the Gumu Khola Hydropower Project (GKHPP) in Dolakha district.
+            </p>
+            <p>
+              A site visit was carried out with representatives of the developer, a geologist, a detailed topographical
+              survey team, and hydropower professionals from CEPAD Hydro Consultants Pvt. Ltd. The visit supported the
+              feasibility study. Its main objectives were to select sites for the principal project structures and to
+              prepare the general project layout.
+            </p>
+            <p>
+              The project lies in Lamidanda and Sunkhani VDCs of Dolakha district. The installed capacity adopted in the
+              feasibility study is 950 kW. That study describes the project layout, hydrological analysis, geological
+              features and components, project cost, power and energy, project evaluation, and construction planning.
+            </p>
+          </div>
         </section>
 
         {/* Journey */}
@@ -130,25 +362,32 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Location */}
-        <section className="mb-24 grid gap-8 rounded-2xl border border-border bg-card p-6 sm:p-10 md:grid-cols-2 md:items-center">
-          <div>
-            <h2 className="text-3xl font-bold text-primary mb-4">Where we are</h2>
-            <p className="text-muted-foreground leading-relaxed">
-              The project lies on the Gumu Khola in Kalinchok Rural Municipality, Dolakha district (formerly Ward 7,
-              Khare VDC), in the Lamidada and Sunakhani area.
+        {/* Location and accessibility */}
+        <section className="mb-24 rounded-2xl border border-border bg-card p-6 sm:p-10">
+          <h2 className="text-3xl font-bold text-primary mb-6">Project location and accessibility</h2>
+          <div className="max-w-3xl space-y-4 text-muted-foreground leading-relaxed">
+            <p>
+              The Gumu Khola Hydropower Project is in Lamidanda and Sunkhani VDCs of Dolakha district, Janakpur Zone,
+              in the Central Development Region. These areas now fall within Kalinchok Rural Municipality.
+            </p>
+            <p>
+              The proposed powerhouse is about 1 km upstream of the confluence of the Gumu Khola and the Tamakoshi
+              Khola. The weir, intake, settling basin, water conveyance system, penstock, and powerhouse are all on
+              the left bank of the Gumu Khola.
+            </p>
+            <p>
+              The project area lies between latitudes 27°42&apos;55&quot; and 27°43&apos;35&quot; North and longitudes
+              86°07&apos;00&quot; and 86°08&apos;15&quot; East.
             </p>
           </div>
-          <div className="md:text-right">
-            <a
-              href="https://www.google.com/maps?q=27.7208,86.1271"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-xl bg-primary px-6 py-3 font-semibold text-white transition-opacity hover:opacity-90"
-            >
-              View project area on Google Maps
-            </a>
-          </div>
+          <a
+            href="https://www.google.com/maps?q=27.7208,86.1271"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 inline-flex items-center justify-center rounded-xl bg-primary px-6 py-3 font-semibold text-white transition-opacity hover:opacity-90"
+          >
+            View project area on Google Maps
+          </a>
         </section>
 
         {/* Investors */}
