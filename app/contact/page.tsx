@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import Hero from "@/components/ui/Hero";
+import PageHero from "@/components/PageHero";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -10,10 +10,11 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div>
-      <Hero 
+      <PageHero
         title="Contact Us"
         subtitle="We'd love to hear from you. Get in touch with our team."
-        imageSrc="https://images.unsplash.com/photo-1423666639041-f56000c27a9a?auto=format&fit=crop&q=80"
+        imageSrc="/images/hero/dolakha-mountain-stream.jpg"
+        imageAlt="Scenic Dolakha valley with mountain stream and Himalayan backdrop"
       />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">

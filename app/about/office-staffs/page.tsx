@@ -18,7 +18,8 @@ export default function OfficeStaffPage() {
     <InfoPage
       title="Office Staff"
       subtitle="A collaborative team turning plans into dependable clean energy."
-      imageSrc="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&q=80"
+      imageSrc="/images/hero/dolakha-mountain-stream.jpg"
+      imageAlt="Terraced hills and flowing mountain river in Dolakha, Nepal"
     >
       <div className="mb-12 grid gap-6 md:grid-cols-3">
         {departments.map((department) => (

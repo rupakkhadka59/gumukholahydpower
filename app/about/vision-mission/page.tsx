@@ -79,7 +79,8 @@ export default function VisionMissionPage() {
     <InfoPage
       title="Vision & Mission"
       subtitle="A clear direction for a cleaner, more resilient energy future."
-      imageSrc="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&q=80"
+      imageSrc="/images/hero/himalayan-river-valley.jpg"
+      imageAlt="Fast-flowing Himalayan river surrounded by forested mountains"
     >
       <div className="space-y-20">
         {/* Intro */}

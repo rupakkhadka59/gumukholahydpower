@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Hero from "@/components/ui/Hero";
+import PageHero from "@/components/PageHero";
 import ProjectCard from "@/components/ui/ProjectCard";
 import type { Project } from "@/lib/data";
 
@@ -26,10 +26,11 @@ export default function ProjectsPage() {
 
   return (
     <div>
-      <Hero 
+      <PageHero 
         title="Our Projects"
         subtitle="Explore our portfolio of run-of-river hydropower facilities."
-        imageSrc="https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?auto=format&fit=crop&q=80"
+        imageSrc="/images/hero/hydropower-intake-weir.jpg"
+        imageAlt="Run-of-river hydropower intake weir on a mountain river in Nepal"
       />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">

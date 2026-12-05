@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import Hero from "@/components/ui/Hero";
+import PageHero from "@/components/PageHero";
 import NewsList from "@/components/news/NewsList";
 
 export const metadata: Metadata = {
@@ -10,10 +10,11 @@ export const metadata: Metadata = {
 export default function NewsPage() {
   return (
     <div>
-      <Hero 
+      <PageHero
         title="News & Updates"
         subtitle="Stay informed about our latest projects, milestones, and company news."
-        imageSrc="https://images.unsplash.com/photo-1508361001413-7a9dca21d08a?auto=format&fit=crop&q=80"
+        imageSrc="/images/hero/hydro-powerhouse-valley.jpg"
+        imageAlt="Run-of-river hydropower station and transmission line in the Himalayas"
       />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">

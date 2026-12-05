@@ -12,7 +12,8 @@ export default function ReportsPage() {
     <InfoPage
       title="Reports"
       subtitle="Publications that share our progress, performance, and commitments."
-      imageSrc="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&q=80"
+      imageSrc="/images/hero/hydro-powerhouse-valley.jpg"
+      imageAlt="Hydropower powerhouse facility and river valley"
     >
       <ReportsList />
     </InfoPage>

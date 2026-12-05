@@ -62,7 +62,7 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;           /* anchor links don't hide under navbar */
+    scroll-padding-top: 7.5rem;           /* anchor links don't hide under sticky header */
     -webkit-text-size-adjust: 100%;
   }
 

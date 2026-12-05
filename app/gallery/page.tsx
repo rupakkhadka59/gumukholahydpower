@@ -12,7 +12,8 @@ export default function GalleryPage() {
     <InfoPage
       title="Gallery"
       subtitle="A closer look at our projects, places, and people."
-      imageSrc="https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&q=80"
+      imageSrc="/images/hero/himalayan-river-valley.jpg"
+      imageAlt="Himalayan river valley and snow-capped peaks in Dolakha"
     >
       <GalleryGrid />
     </InfoPage>

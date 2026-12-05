@@ -18,7 +18,8 @@ export default function OrganizationStructurePage() {
     <InfoPage
       title="Organization Structure"
       subtitle="Clear responsibilities create better decisions and stronger delivery."
-      imageSrc="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&q=80"
+      imageSrc="/images/hero/hydro-powerhouse-valley.jpg"
+      imageAlt="Run-of-river hydroelectric powerhouse and valley in Nepal"
     >
       <div className="mx-auto max-w-3xl space-y-4">
         {levels.map(({ title, detail, icon: Icon }, index) => (

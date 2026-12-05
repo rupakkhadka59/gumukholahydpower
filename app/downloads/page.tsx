@@ -1,6 +1,6 @@
 "use client";
 
-import Hero from "@/components/ui/Hero";
+import PageHero from "@/components/PageHero";
 import { FileText, Download, ExternalLink } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -47,10 +47,11 @@ export default function DownloadsPage() {
 
   return (
     <div>
-      <Hero
+      <PageHero
         title="Downloads & Resources"
         subtitle="Access detailed reports, environmental assessments, and technical articles related to our hydropower projects."
-        imageSrc="https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&q=80"
+        imageSrc="/images/hero/hydro-powerhouse-valley.jpg"
+        imageAlt="Hydroelectric powerhouse beside a Himalayan river"
       />
 
       <div className="mx-auto max-w-5xl px-4 py-20 sm:px-6 lg:px-8">

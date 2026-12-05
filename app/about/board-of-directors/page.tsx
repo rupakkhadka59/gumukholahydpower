@@ -25,7 +25,8 @@ export default function BoardOfDirectorsPage() {
     <InfoPage
       title="Board of Directors"
       subtitle="Experienced leadership guiding sustainable growth and accountability."
-      imageSrc="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&q=80"
+      imageSrc="/images/hero/dolakha-mountain-stream.jpg"
+      imageAlt="Terraced mountain valley and river in Dolakha, Nepal"
     >
       <ul role="list" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {boardOfDirectors.map((member) => (

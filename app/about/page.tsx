@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import Hero from "@/components/ui/Hero";
+import PageHero from "@/components/PageHero";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -242,10 +242,11 @@ export default function AboutPage() {
   return (
     <div>
       {/* Replace with a real photo of the Gumu Khola project when available */}
-      <Hero
+      <PageHero
         title="About Gumukhola Bhayakure Hydropower Limited"
         subtitle="A 950 kW run-of-river hydropower project on the Gumu Khola in Dolakha, Nepal."
-        imageSrc="https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&q=80"
+        imageSrc="/images/hero/himalayan-river-valley.jpg"
+        imageAlt="Mountain river valley in Dolakha, Nepal"
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">

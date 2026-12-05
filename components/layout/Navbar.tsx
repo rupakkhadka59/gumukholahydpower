@@ -15,8 +15,6 @@ export default function Navbar() {
   const [isAboutMenuOpen, setIsAboutMenuOpen] = useState(false);
   const pathname = usePathname();
 
-  const isHome = pathname === "/";
-
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 40);
@@ -25,12 +23,9 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // On home page: transparent on top → dark navy glass on scroll
-  // On other pages: dark navy glass always (no pure-white nav)
-  const navBg = isHome
-    ? isScrolled
-      ? "bg-[#0C3D5C]/95 backdrop-blur-md shadow-md"
-      : "bg-transparent"
+  // Sticky header always uses the navy glass surface so it stays legible in flow
+  const navBg = isScrolled
+    ? "bg-[#0C3D5C]/95 backdrop-blur-md shadow-md"
     : "bg-[#0C3D5C]/95 backdrop-blur-md shadow-sm";
 
   const textColor = "text-white/80 hover:text-white";
@@ -56,11 +51,11 @@ export default function Navbar() {
   ];
 
   return (
-    <nav
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${navBg}`}
+    <header
+      className={`sticky top-0 w-full z-50 transition-all duration-300 ${navBg}`}
     >
-      {/* Notice ticker (hides when the page is scrolled) */}
-      <NoticeBar notices={notices} collapsed={isScrolled} />
+      {/* Notice ticker */}
+      <NoticeBar notices={notices} />
 
       {/* Thin teal top accent line */}
       <div
@@ -71,7 +66,7 @@ export default function Navbar() {
         }}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Main navigation" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-20 items-center">
 
           {/* Logo */}
@@ -148,12 +143,12 @@ export default function Navbar() {
             </button>
           </div>
         </div>
-      </div>
+      </nav>
 
       {/* Mobile menu */}
       {isMobileMenuOpen && (
         <div
-          className="lg:hidden absolute w-full shadow-2xl border-t"
+          className="lg:hidden absolute left-0 top-full w-full shadow-2xl border-t"
           style={{
             background: "rgba(11,30,35,0.98)",
             borderColor: "rgba(255,255,255,0.08)",
@@ -222,6 +217,6 @@ export default function Navbar() {
           </div>
         </div>
       )}
-    </nav>
+    </header>
   );
 }

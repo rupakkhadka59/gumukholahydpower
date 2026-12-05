@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import Hero from "@/components/ui/Hero";
+import PageHero from "@/components/PageHero";
 import { Droplets, Zap, ArrowDown, Activity } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -10,10 +10,11 @@ export const metadata: Metadata = {
 export default function HowItWorksPage() {
   return (
     <div>
-      <Hero 
+      <PageHero
         title="How Hydropower Works"
         subtitle="The elegant simplicity of converting flowing water into clean electricity."
-        imageSrc="https://images.unsplash.com/photo-1582215286577-fb5f5cb3c82d?auto=format&fit=crop&q=80"
+        imageSrc="/images/hero/hydropower-intake-weir.jpg"
+        imageAlt="Run-of-river hydropower diversion weir and intake channel"
       />
       
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">

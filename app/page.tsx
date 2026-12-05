@@ -32,6 +32,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import GalleryGrid from "@/components/gallery/GalleryGrid";
+import PageHero from "@/components/PageHero";
 
 /* =====================================================================
    EDIT YOUR CONTENT HERE
@@ -39,9 +40,9 @@ import GalleryGrid from "@/components/gallery/GalleryGrid";
    and "To be updated" shows as-is until you replace it.
    ===================================================================== */
 
-// Replace with real project photos, e.g. "/images/hero.webp" in /public
+// Replace with real project photos, e.g. "/images/hero/..." in /public
 const IMAGES = {
-  hero: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&q=80&w=2000",
+  hero: "/images/hero/himalayan-river-valley.jpg",
   about: "https://images.unsplash.com/photo-1549424840-7ab3fba0132b?auto=format&fit=crop&q=80&w=1200",
   project: "https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&q=80&w=1200",
   community: "https://images.unsplash.com/photo-1549424840-7ab3fba0132b?auto=format&fit=crop&q=80&w=1200",
@@ -378,21 +379,13 @@ export default function Home() {
   return (
     <div className="flex min-h-screen flex-col">
       {/* ── 1. HERO ─────────────────────────────────────────────── */}
-      <section className="relative flex min-h-[92vh] items-center overflow-hidden bg-hero-dark pt-32 pb-20">
-        <Image
-          src={IMAGES.hero}
-          alt="Himalayan river valley in Dolakha, Nepal"
-          fill
-          priority
-          sizes="100vw"
-          className="hero-bg-kenburns object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-hero-dark via-hero-dark/85 to-primary/40" />
-        <div className="absolute inset-0 bg-gradient-to-t from-hero-dark/90 via-transparent to-hero-dark/40" />
-        <Contours className="text-white opacity-10" />
-
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 backdrop-blur-md">
+      <PageHero
+        title="Powering Nepal with Clean, Renewable Hydropower"
+        subtitle="Harnessing the perennial flow of the Gumu Khola river in Dolakha — responsibly, reliably, and for generations to come."
+        imageSrc={IMAGES.hero}
+        imageAlt="Himalayan river valley in Dolakha, Nepal"
+        badge={
+          <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 backdrop-blur-md">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-secondary-light opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-secondary-light" />
@@ -401,54 +394,44 @@ export default function Home() {
               Clean Energy from Dolakha, Nepal
             </span>
           </div>
-
-          <div className="max-w-3xl">
-            <h1 className="mb-6 font-display text-4xl font-bold leading-tight tracking-tight text-white md:text-6xl">
-              Powering Nepal with Clean, Renewable Hydropower
-            </h1>
-            <p className="mb-10 max-w-2xl text-lg leading-relaxed text-white/85">
-              Harnessing the perennial flow of the Gumu Khola river in Dolakha — responsibly,
-              reliably, and for generations to come.
-            </p>
-          </div>
-
-          <div className="mb-14 flex flex-wrap items-center gap-4">
-            <Link
-              href="/projects"
-              className="inline-flex items-center gap-2 rounded-lg bg-secondary px-7 py-3.5 font-semibold text-white shadow-md transition-all hover:bg-secondary/90 hover:shadow-lg"
-            >
-              Explore Our Project <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              href="/news"
-              className="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-6 py-3.5 font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/20"
-            >
-              <FileText className="h-4 w-4" /> Latest Notices
-            </Link>
-          </div>
-
-          <div className="grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-3">
-            {[
-              { icon: Waves, label: "Project Type", value: "Run-of-River" },
-              { icon: MapPin, label: "Location", value: "Kalinchowk, Dolakha" },
-              { icon: BadgeCheck, label: "Company", value: "Public Limited" },
-            ].map(({ icon: Icon, label, value }) => (
-              <div
-                key={label}
-                className="flex items-center gap-3.5 rounded-xl border border-white/10 bg-white/10 p-4 backdrop-blur-md"
-              >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/15 text-white">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <div>
-                  <div className="text-xs uppercase tracking-wider text-white/70">{label}</div>
-                  <div className="font-display text-lg font-semibold text-white">{value}</div>
-                </div>
-              </div>
-            ))}
-          </div>
+        }
+      >
+        <div className="mb-10 flex flex-wrap items-center justify-center gap-4">
+          <Link
+            href="/projects"
+            className="inline-flex items-center gap-2 rounded-lg bg-secondary px-7 py-3.5 font-semibold text-white shadow-md transition-all hover:bg-secondary/90 hover:shadow-lg"
+          >
+            Explore Our Project <ArrowRight className="h-4 w-4" />
+          </Link>
+          <Link
+            href="/news"
+            className="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-6 py-3.5 font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+          >
+            <FileText className="h-4 w-4" /> Latest Notices
+          </Link>
         </div>
-      </section>
+
+        <div className="mx-auto grid max-w-4xl grid-cols-1 gap-4 text-left sm:grid-cols-3">
+          {[
+            { icon: Waves, label: "Project Type", value: "Run-of-River" },
+            { icon: MapPin, label: "Location", value: "Kalinchowk, Dolakha" },
+            { icon: BadgeCheck, label: "Company", value: "Public Limited" },
+          ].map(({ icon: Icon, label, value }) => (
+            <div
+              key={label}
+              className="flex items-center gap-3.5 rounded-xl border border-white/10 bg-white/10 p-4 backdrop-blur-md"
+            >
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/15 text-white">
+                <Icon className="h-5 w-5" />
+              </div>
+              <div>
+                <div className="text-xs uppercase tracking-wider text-white/70">{label}</div>
+                <div className="font-display text-lg font-semibold text-white">{value}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </PageHero>
 
       {/* ── 2. KEY STATS (hidden until you add values) ──────────── */}
       {visibleStats.length > 0 && (

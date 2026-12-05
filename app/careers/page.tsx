@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import Hero from "@/components/ui/Hero";
+import PageHero from "@/components/PageHero";
 import { CheckCircle2 } from "lucide-react";
 import CareersListings from "@/components/careers/CareersListings";
 
@@ -20,10 +20,11 @@ export default function CareersPage() {
 
   return (
     <div>
-      <Hero 
+      <PageHero
         title="Careers at Gumukhola Bhayakure Hydropower Limited"
         subtitle="Shape the future of clean energy with us."
-        imageSrc="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80"
+        imageSrc="/images/hero/dolakha-mountain-stream.jpg"
+        imageAlt="Mountain stream and terraced hills in Dolakha, Nepal"
       />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
