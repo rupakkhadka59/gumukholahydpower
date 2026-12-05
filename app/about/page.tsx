@@ -1,11 +1,11 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
+import { projectData } from "@/lib/projectData";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description:
-    "Feasibility study of the 950 kW Gumu Khola Hydropower Project in Lamidanda and Sunkhani, Dolakha, developed by Gumukhola Bhayakure Hydropower Limited.",
+  description: `Feasibility study and overview of the ${projectData.capacity} ${projectData.name} in ${projectData.shortLocation}, developed by ${projectData.company}.`,
 };
 
 const facts = [
@@ -16,18 +16,18 @@ const facts = [
   { label: "Net rated head", value: "167.22 m" },
   { label: "Annual energy", value: "5.60 GWh" },
   { label: "Design discharge", value: "0.67 m³/s" },
-  { label: "Transmission", value: "33 kV, 5 km to Singati" },
+  { label: "Grid connection", value: projectData.gridConnection },
 ];
 
 const specifications: { title: string; items: { label: string; value: string }[] }[] = [
   {
     title: "Project location",
     items: [
-      { label: "Development region", value: "Central" },
-      { label: "Zone", value: "Janakpur" },
+      { label: "Province", value: "Bagmati Province" },
       { label: "District", value: "Dolakha" },
-      { label: "Intake site", value: "Lamidanda and Sunkhani" },
-      { label: "Powerhouse site", value: "Lamidanda and Sunkhani" },
+      { label: "Municipality", value: "Kalinchowk Rural Municipality" },
+      { label: "Intake site", value: "Kalinchowk Rural Municipality, Dolakha" },
+      { label: "Powerhouse site", value: "Kalinchowk Rural Municipality, Dolakha" },
       { label: "Latitude", value: "27°42'55\" to 27°43'35\" North" },
       { label: "Longitude", value: "86°07'00\" to 86°08'15\" East" },
     ],
@@ -257,7 +257,7 @@ export default function AboutPage() {
             <div className="space-y-4 text-muted-foreground leading-relaxed">
               <p>
                 Gumukhola Bhayakure Hydropower Limited is a Nepali hydropower company that owns and operates the
-                Gumu Khola Hydroelectric Project, a 950 kW run-of-river plant on the Gumu Khola in Kalinchok Rural
+                Gumu Khola Hydroelectric Project, a 950 kW run-of-river plant on the Gumu Khola in Kalinchowk Rural
                 Municipality, Dolakha district.
               </p>
               <p>
@@ -325,7 +325,7 @@ export default function AboutPage() {
               prepare the general project layout.
             </p>
             <p>
-              The project lies in Lamidanda and Sunkhani VDCs of Dolakha district. The installed capacity adopted in the
+              The project lies in Kalinchowk Rural Municipality, Dolakha District. The installed capacity adopted in the
               feasibility study is 950 kW. That study describes the project layout, hydrological analysis, geological
               features and components, project cost, power and energy, project evaluation, and construction planning.
             </p>
@@ -368,8 +368,8 @@ export default function AboutPage() {
           <h2 className="text-3xl font-bold text-primary mb-6">Project location and accessibility</h2>
           <div className="max-w-3xl space-y-4 text-muted-foreground leading-relaxed">
             <p>
-              The Gumu Khola Hydropower Project is in Lamidanda and Sunkhani VDCs of Dolakha district, Janakpur Zone,
-              in the Central Development Region. These areas now fall within Kalinchok Rural Municipality.
+              The Gumu Khola Hydropower Project is located in Kalinchowk Rural Municipality, Dolakha District, Bagmati
+              Province, Nepal.
             </p>
             <p>
               The proposed powerhouse is about 1 km upstream of the confluence of the Gumu Khola and the Tamakoshi

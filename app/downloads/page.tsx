@@ -49,7 +49,7 @@ export default function DownloadsPage() {
     <div>
       <PageHero
         title="Downloads & Resources"
-        subtitle="Access detailed reports, environmental assessments, and technical articles related to our hydropower projects."
+        subtitle="Access detailed reports, environmental assessments, and technical articles related to our hydropower project."
         imageSrc="/images/hero/hydro-powerhouse-valley.jpg"
         imageAlt="Hydroelectric powerhouse beside a Himalayan river"
       />

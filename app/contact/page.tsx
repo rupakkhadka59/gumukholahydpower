@@ -24,7 +24,7 @@ export default function ContactPage() {
           <div>
             <h2 className="text-3xl font-bold text-primary dark:text-white mb-6">Get In Touch</h2>
             <p className="text-muted-foreground mb-8">
-              Whether you have questions about our projects, sustainability initiatives, or career opportunities, our team is ready to answer.
+              Whether you have questions about our project, sustainability initiatives, or career opportunities, our team is ready to answer.
             </p>
             
             <div className="space-y-6">

@@ -47,7 +47,7 @@ export default function Footer() {
             <ul className="space-y-3 text-sm">
               {[
                 { label: "About Us",      href: "/about" },
-                { label: "Our Projects",  href: "/projects" },
+                { label: "Our Project",   href: "/projects" },
                 { label: "How It Works",  href: "/how-it-works" },
                 { label: "Downloads",     href: "/downloads" },
                 { label: "Careers",       href: "/careers" },
@@ -101,7 +101,7 @@ export default function Footer() {
               Newsletter
             </h3>
             <p className="mb-4 text-sm">
-              Stay updated with our latest projects and sustainability
+              Stay updated with our project news and sustainability
               initiatives.
             </p>
             <form className="space-y-2">

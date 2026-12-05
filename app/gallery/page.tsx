@@ -11,7 +11,7 @@ export default function GalleryPage() {
   return (
     <InfoPage
       title="Gallery"
-      subtitle="A closer look at our projects, places, and people."
+      subtitle="A closer look at our project, places, and people."
       imageSrc="/images/hero/himalayan-river-valley.jpg"
       imageAlt="Himalayan river valley and snow-capped peaks in Dolakha"
     >

@@ -12,7 +12,7 @@ export default function NewsPage() {
     <div>
       <PageHero
         title="News & Updates"
-        subtitle="Stay informed about our latest projects, milestones, and company news."
+        subtitle="Stay informed about our project milestones, notices, and company news."
         imageSrc="/images/hero/hydro-powerhouse-valley.jpg"
         imageAlt="Run-of-river hydropower station and transmission line in the Himalayas"
       />

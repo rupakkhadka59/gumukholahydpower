@@ -21,7 +21,7 @@ export default function HowItWorksPage() {
         <div className="text-center mb-16">
           <h2 className="text-3xl font-bold text-primary dark:text-white mb-6">The Run-of-River Process</h2>
           <p className="text-lg text-muted-foreground">
-            Unlike traditional dams that create large reservoirs, our run-of-river projects divert a portion of the river's flow through a penstock (pipe) to spin a turbine, before returning the water back to the river downstream. This minimizes environmental impact while generating reliable power.
+            Unlike traditional dams that create large reservoirs, our run-of-river project diverts a portion of the river's flow through a penstock (pipe) to spin a turbine, before returning the water back to the river downstream. This minimizes environmental impact while generating reliable power.
           </p>
         </div>
         
